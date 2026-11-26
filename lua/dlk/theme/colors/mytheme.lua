@@ -1,4 +1,4 @@
-local name='nvimlike'
+local name='mytheme'
 local colors={
     bg1='#07080d',
     bg2='#14161b',
@@ -10,21 +10,21 @@ local colors={
     fg4='#9b9ea4',
     normals={
         gray='#373b41',
-        red='#c05b75',
-        green='#77c686',
-        yellow='#6b5300',
-        blue='#78a9db',
-        magenta='#d480e3',
-        cyan='#58b3ca',
-        white='#dfdfdf',
+        red='#ff5959',
+        green='#8bffaf',
+        yellow='#dfc06f',
+        blue='#68bdf2',
+        magenta='#f294f2',
+        cyan='#52ebeb',
+        white='#bebebe',
     },
     brights={
         gray='#5b5e63',
-        red='#c88a96',
-        green='#b4f6c0',
+        red='#ff8686',
+        green='#afffc8',
         yellow='#fce094',
         blue='#a6dbff',
-        magenta='#e4adef',
+        magenta='#ffcaff',
         cyan='#8cf8f7',
         white='#e1e1e1',
     },

@@ -75,11 +75,11 @@ function M.setup(palette, boldopt, italopt, underopt)
     set(0, "DiffText", {fg = pal.fg1, bg = pal.normals.cyan}) -- diff mode: Changed text within a changed line |diff.txt|
     set(0, "Changed", {fg = pal.brights.cyan, bg = none})
 
-    set(0, "NormalMode", {fg = pal.bg1, bg = pal.normals.white,})
-    set(0, "VisualMode", {fg = pal.bg1, bg = pal.normals.green,})
-    set(0, "InsertMode", {fg = pal.bg1, bg = pal.normals.cyan,})
-    set(0, "ReplaceMode", {fg = pal.bg1, bg = pal.brights.red,})
-    set(0, "CommandMode", {fg = none, bg = pal.normals.gray,})
+    -- set(0, "NormalMode", {fg = pal.bg1, bg = pal.normals.white,})
+    -- set(0, "VisualMode", {fg = pal.bg1, bg = pal.normals.green,})
+    -- set(0, "InsertMode", {fg = pal.bg1, bg = pal.normals.cyan,})
+    -- set(0, "ReplaceMode", {fg = pal.bg1, bg = pal.brights.red,})
+    -- set(0, "CommandMode", {fg = none, bg = pal.normals.gray,})
 
     --diagnostic highlights
     set(0, "DiagnosticError", {fg = pal.brights.red})
@@ -112,7 +112,7 @@ function M.setup(palette, boldopt, italopt, underopt)
     set(0, "PreProc", {fg = pal.fg1, bold = config.bold}) -- generic preprocessor statement
     set(0, "Include", {link = "PreProc"}) -- preprocessor #include 
     set(0, "Define", {link = "PreProc"}) -- preprocessor #define
-    set(0, "Macro", {link = "Define"}) -- same as Define
+    set(0, "Macro", {link = "Constant"}) -- similar to define
     set(0, "PreCondit", {link = "Define"}) -- preprocessor #if, #else, #endif etc.
     set(0, "Structure", {fg = pal.fg1}) -- struct, union, enum, etc.
 
@@ -229,9 +229,10 @@ function M.setup(palette, boldopt, italopt, underopt)
     set(0, "@namespace.builtin", {link = "Normal"})
 
     set(0, "@type", {link = "Type"})
-    set(0, "@type.builtin", {fg = pal.brights.cyan})
+    set(0, "@type.builtin", {link = "Type"})
     set(0, "@type.definition", {link = "Typedef"})
     set(0, "@type.qualifier", {link = "Type"})
+    set(0, "@type.macro", {link = "Macro"})
 
     set(0, "@preproc", {link = "PreProc"})
     set(0, "@define", {link = "Define"})
@@ -354,6 +355,12 @@ function M.setup(palette, boldopt, italopt, underopt)
     set(0, "MiniStatuslineModeReplace", {link = "ReplaceMode"})
     set(0, "MiniStatuslineModeCommand", {link = "CommandMode"})
     set(0, "MiniStatuslineModeOther", {link = "IncSearch"})
+
+    --gentoo highlights
+    set(0, "GentooPackageUseUnuse", {fg = pal.normals.red})
+    set(0, "GentooPackageUseUse", {fg = pal.normals.cyan})
+    set(0, "GentooPackageAtom", {fg = pal.brights.blue})
+
 
     --get highlighting on the number lines for diagnostics
     vim.diagnostic.config({

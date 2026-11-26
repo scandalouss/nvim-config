@@ -2,7 +2,7 @@ local M = {}
 
 local settings = {
     highlights = "minimal",
-    palette = "gentoo4",
+    palette = "mytheme",
     bold = true,
     italics = false,
     underline = true

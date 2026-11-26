@@ -4,7 +4,6 @@ vim.pack.add{
   "https://github.com/nvim-treesitter/nvim-treesitter",
 }
 
--- lsp
 local lspconfigs = {
     "asm_lsp",
     "autotools_ls",
@@ -19,8 +18,9 @@ local lspconfigs = {
     "java_language_server",
     "lua_ls",
     "markdown_oxide",
+    "termux_language_server"
 }
--- treesitter
+
 local tsparsers = {
     "asm",
     "bash",
@@ -60,11 +60,26 @@ local tsparsers = {
     "zsh"
 }
 
-local nts = require("nvim-treesitter")
-nts.install(tsparsers)
---autocmd('PackChanged', { callback = function() nts.update() end
+--~~ PUT LSP CONFIGS HERE ~~--
+
+vim.lsp.config['lua_ls']={
+    settings={
+        Lua={
+            diagnostics={
+                globals = {"vim","MiniPick","MiniExtra","MiniMisc"}, -- make vim shutup about the vim variable
+            }
+        }
+    }
+}
+
+--~~ PUT LSP CONFIGS HERE ~~--
+
+--start lsp
+vim.lsp.enable(lspconfigs)
 
 --start tree-sitter
+local nts = require("nvim-treesitter")
+nts.install(tsparsers)
 vim.api.nvim_create_autocmd("FileType", {
   callback = function(args)
     local filetype = args.match
@@ -75,6 +90,3 @@ vim.api.nvim_create_autocmd("FileType", {
     end
   end
 })
-
---start lsp
-vim.lsp.enable(lspconfigs)

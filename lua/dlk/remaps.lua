@@ -19,7 +19,7 @@ map({"n", "i"}, "<C-k>", "<CMD>lua vim.lsp.buf.hover()<CR>")
 -- map("n", "<leader>e", "<CMD>Lex<CR>")
 -- map("n", "<leader>fe", "<CMD>Ex<CR>" )
 
---- making splits
+--- making require("smart-splits")
 map("n", "<leader>x", "<CMD>split<CR>")
 map("n", "<leader>v", "<CMD>vsplit<CR>")
 
@@ -54,33 +54,24 @@ map("n", "<leader>bw", ":%bd|e#|bd#<CR>")                                       
 ---|||PLUGIN BINDINGS|||---
 ---------------------------
 
---- smart-splits bindings
-local splits = require("smart-splits")
-splits.setup()
-map('n', '<C-M-s>', splits.resize_left)
-map('n', '<C-M-d>', splits.resize_down)
-map('n', '<C-M-e>', splits.resize_up)
-map('n', '<C-M-f>', splits.resize_right)
 --moving between splits
-map('n', '<C-Left>', splits.move_cursor_left)
-map('n', '<C-Down>', splits.move_cursor_down)
-map('n', '<C-Up>', splits.move_cursor_up)
-map('n', '<C-Right>', splits.move_cursor_right)
-map('n', '<C-\\>', splits.move_cursor_previous)
+map('n', '<C-Left>', require("smart-splits").move_cursor_left)
+map('n', '<C-Down>', require("smart-splits").move_cursor_down)
+map('n', '<C-Up>', require("smart-splits").move_cursor_up)
+map('n', '<C-Right>', require("smart-splits").move_cursor_right)
+map('n', '<C-M-s>', require("smart-splits").resize_left)
+map('n', '<C-M-d>', require("smart-splits").resize_down)
+map('n', '<C-M-e>', require("smart-splits").resize_up)
+map('n', '<C-M-f>', require("smart-splits").resize_right)
+-- map('n', '<C-\\>', require("smart-splits").move_cursor_previous)
 --swapping buffers between windows
-map('n', '<leader>F', splits.swap_buf_left)
-map('n', '<leader>J', splits.swap_buf_down)
-map('n', '<leader>K', splits.swap_buf_up)
-map('n', '<leader>B', splits.swap_buf_right)
+map('n', '<leader>F', require("smart-splits").swap_buf_left)
+map('n', '<leader>J', require("smart-splits").swap_buf_down)
+map('n', '<leader>K', require("smart-splits").swap_buf_up)
+map('n', '<leader>B', require("smart-splits").swap_buf_right)
 
 --- oil.nvim bindings
 map('n', '<leader>e', "<CMD>Oil<CR>")
-
---conjure bindings
-vim.g["conjure#mapping#doc_word"] = false --turn off K word highlighting
-map('n', '<F2>', "<CMD>ConjureEval<CR>")
-map('n', '<F3>', "<CMD>ConjureEvalBuf<CR>")
-map('n', '<F4>', "<CMD>ConjureEvalFile<CR>")
 
 --- mini bindings
 map("n","<leader>pf","<CMD>Pick files<CR>")
@@ -102,9 +93,10 @@ vim.keymap.set('n', '<Leader>z', my_zoom, { desc = 'Zoom' })
 
 --- trouble
 map("n", "<leader>w", "<CMD>Trouble toggle diagnostics<CR>")
+map("n", "<leader>tr", "<CMD>Trouble toggle lsp_references<CR>")
 
 --- neogit bindings
-map("n", "<leader>go", "<CMD>Neogit kind=floating<CR>")
+map("n", "<leader>go", "<CMD>Neogit kind=replace<CR>")
 map("n", "<leader>gc", "<CMD>Neogit commit<CR>")
 map("n", "<leader>gm", "<CMD>Neogit merge<CR>")
 map("n", "<leader>gb", "<CMD>Neogit branch<CR>")
@@ -132,19 +124,20 @@ map("n", "<leader>ut", "<CMD>Undotree<CR>")
 map("n", "<leader>ul", "<CMD>undolist<CR>")
 
 --nvim-dap and dap-ui bindings
-local dap = require("dap")
-local function dapquit()
-    -- dap.close()
-    require("dapui").close()
-    dap.terminate()
-    dap.disconnect()
-end
-map("n","<leader>dq",dapquit)
-map("n","<leader>db",dap.toggle_breakpoint)
-map("n","<leader>de",dap.set_exception_breakpoints)
-map("n","<F9>",dap.continue)
-map("n","<F10>",dap.step_over)
--- map("n","<leader>dj",dap.step_back)
-map("n","<F11>",dap.step_into)
-map("n","<F12>",dap.step_out)
-map("n","<leader>dl","<CMD>DapShowLog<CR>")
+--local dap = require("dap")
+--local function dapquit()
+    ---- dap.close()
+    --require("dapui").close()
+    --dap.terminate()
+    --dap.disconnect()
+--end
+--map("n","<leader>dq",dapquit)
+--map("n","<leader>db",dap.toggle_breakpoint)
+--map("n","<leader>de",dap.set_exception_breakpoints)
+--map("n","<F9>",dap.continue)
+--map("n","<F10>",dap.step_over)
+---- map("n","<leader>dj",dap.step_back)
+--map("n","<F11>",dap.step_into)
+--map("n","<F12>",dap.step_out)
+--map("n","<leader>dl","<CMD>DapShowLog<CR>")
+--

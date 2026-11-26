@@ -6,12 +6,12 @@ function M.setup(palette, boldopt, italopt, underopt)
     local pal = require("dlk.theme.colors."..palette)
     local config = {
         bold = boldopt,
-        italic = italopt,
+        italics = italopt,
         underline = underopt
     }
 
     -- editor highlights
-    set(0, "", {})
+    -- set(0, "", {})
     set(0, "Normal", {fg = pal.fg1, bg = pal.bg1}) -- Normal Text
     set(0, "Terminal", {fg = pal.fg1 , bg = pal.bg1 ,}) -- Normal Text, but in the Terminal
     set(0, "EndOfBuffer", {fg = pal.bg4, bg = none,}) -- filler lines (~) after the end of the buffer. By default, uses |hl-NonText|
@@ -89,53 +89,53 @@ function M.setup(palette, boldopt, italopt, underopt)
     set(0, "DiagnosticOk", {fg = pal.brights.green})
 
     -- syntax highlights
-    set(0, "Constant", {fg = pal.brights.magenta}) -- any constant
-    set(0, "String", {fg = pal.brights.green, italic = config.italic}) -- a string constant: "this is a string"
-    set(0, "Character", {link = "Constant"}) -- a character constant: "c", "\n"
+    set(0, "Constant", {fg = pal.fg1}) -- any constant
+    set(0, "String", {fg = pal.fg1}) -- a string constant: "this is a string"
+    set(0, "Character", {link = "String"}) -- a character constant: "c", "\n"
     set(0, "Number", {link = "Constant"}) -- a number constant: 234, 0xff
     set(0, "Float", {link = "Constant"}) -- a floating point constant: 2.3e10
     set(0, "Boolean", {link = "Constant"}) -- a boolean constant: TRUE, false
 
-    set(0, "Identifier", {fg = pal.brights.blue}) -- any variable name
+    set(0, "Identifier", {fg = pal.fg1}) -- any variable name
     -- set(0, "Identifier", {fg = pal.fg1}) -- any variable name
-    set(0, "Function", {fg = pal.brights.green, bold = config.bold}) -- function name (also: methods for classes)
+    set(0, "Function", {fg = pal.fg1}) -- function name (also: methods for classes)
 
-    set(0, "Statement", {fg = pal.brights.red}) -- any statement
+    set(0, "Statement", {fg = pal.fg1}) -- any statement
     set(0, "Conditional", {link = "Statement"}) -- if, then, else, endif, switch, etc.
     set(0, "Repeat", {link = "Statement"}) -- for, do, while, etc.
     set(0, "Label", {link = "Statement"}) -- case, default, etc.
     set(0, "Exception", {link = "Statement"}) -- try, catch, throw
     set(0, "Keyword", {link = "Statement"}) -- any other keyword
 
-    set(0, "Operator", {fg = pal.brights.yellow, italic = config.italic}) -- "sizeof", "+", "*", etc.
+    set(0, "Operator", {fg = pal.fg1}) -- "sizeof", "+", "*", etc.
 
-    set(0, "PreProc", {fg = pal.brights.cyan}) -- generic preprocessor statement
+    set(0, "PreProc", {fg = pal.fg1}) -- generic preprocessor statement
     set(0, "Include", {link = "PreProc"}) -- preprocessor #include 
     set(0, "Define", {link = "PreProc"}) -- preprocessor #define
-    set(0, "Macro", {link = "PreProc"}) -- same as Define
-    set(0, "PreCondit", {link = "PreProc"}) -- preprocessor #if, #else, #endif etc.
-    set(0, "Structure", {link = "PreProc"}) -- struct, union, enum, etc.
+    set(0, "Macro", {link = "Constant"}) -- similar to define
+    set(0, "PreCondit", {link = "Define"}) -- preprocessor #if, #else, #endif etc.
+    set(0, "Structure", {fg = pal.fg1}) -- struct, union, enum, etc.
 
-    set(0, "Type", {fg = pal.brights.yellow}) -- int, long, char, etc.
+    set(0, "Type", {fg = pal.fg1}) -- int, long, char, etc.
     set(0, "StorageClass", {link = "Type"}) -- static, register, volatile, etc.
     set(0, "Typedef", {link = "Type"}) -- typedef (like an alias)
 
-    set(0, "Special", {fg = pal.brights.yellow}) -- any special symbol
-    set(0, "SpecialChar", {link = "Special"}) -- Special Character in a constant
+    set(0, "Special", {fg = pal.fg1}) -- any special symbol
+    set(0, "SpecialChar", {fg = pal.fg1}) -- Special Character in a constant
     set(0, "Tag", {link = "Special"}) -- you can use CTRL-] on this
-    set(0, "Delimiter", {link = "Special"}) -- commas (,), semicolons (;), quotes (", '), braces ({}), and slashes (/)
+    set(0, "Delimiter", {fg = pal.fg1}) -- commas (,), semicolons (;), quotes (", '), braces ({}), and slashes (/)
     set(0, "SpecialComment", {link = "Special"}) -- special things inside a comment
 
     set(0, "Underlined", {underline = config.underline}) -- HTML links, standout text
     set(0, "Bold", {bold = config.bold})
-    set(0, "Italic", {italic = config.italic})
+    set(0, "Italic", {italic = config.italics})
 
     set(0, "Error", {fg = pal.fg1, bg = pal.normals.red,}) -- any erroneous construct
     set(0, "Todo", {fg = pal.fg1, bold = true}) -- for keywords TODO, FIXME, XXX :)
     set(0, "Debug", {fg = pal.brights.yellow}) -- debugging statements
     set(0, "debugPC", {fg = pal.normals.green}) -- used for highlighting the current line in terminal-debug
     set(0, "debugBreakpoint", {fg = pal.normals.red}) -- used for breakpoint colors in terminal-debug
-    set(0, "Comment", {fg = pal.normals.gray, bg = none,}) -- any comment
+    set(0, "Comment", {fg = pal.brights.gray, bg = none,}) -- any comment
     set(0, "Done", {fg = pal.brights.yellow}) -- 
 
     set(0, "diffAdded", {link = "DiffAdd"}) -- Added lines ("^+.*" | "^>.*")
@@ -170,11 +170,11 @@ function M.setup(palette, boldopt, italopt, underopt)
     set(0, "@comment.warning", {link = "DiagnosticWarn"})
     set(0, "@comment.todo", {link = "DiagnosticInfo"})
 
-    set(0, "@variable", {link = "Indentifier"})
-    set(0, "@variable.builtin", {link = "Special"})
-    set(0, "@variable.parameter", {link = "Identifier"})
-    set(0, "@variable.parameter.builtin", {link = "Special"})
-    set(0, "@variable.member", {link = "Identifier"})
+    set(0, "@variable", {fg = pal.fg1})
+    -- set(0, "@variable.builtin", {link = "@variable"})
+    -- set(0, "@variable.parameter", {link = "@variable"})
+    -- set(0, "@variable.parameter.builtin", {link = "@variable"})
+    -- set(0, "@variable.member", {link = "@variable"})
 
     set(0, "@string", {link = "String"})
     set(0, "@string.regex", {link = "String"})
@@ -201,7 +201,7 @@ function M.setup(palette, boldopt, italopt, underopt)
     set(0, "@keyword.exception", {link = "Exception"})
     set(0, "@keyword.import", {link = "Include"})
     set(0, "@keyword.coroutine", {link = "Keyword"})
-    set(0, "@keyword.operator", {link = "Operator"})
+    set(0, "@keyword.operator", {link = "Statement"})
     set(0, "@keyword.return", {link = "Keyword"})
     set(0, "@keyword.storage", {link = "StorageClass"})
     set(0, "@keyword.repeat", {link = "Repeat"})
@@ -213,25 +213,26 @@ function M.setup(palette, boldopt, italopt, underopt)
     set(0, "@constant.macro", {link = "Macro"})
 
     set(0, "@function", {link = "Function"})
-    set(0, "@function.builtin", {link = "Special"})
+    set(0, "@function.builtin", {link = "Function"})
     set(0, "@function.call", {link = "Function"})
     set(0, "@function.macro", {link = "Macro"})
     set(0, "@function.method", {link = "Function"})
     set(0, "@function.method.call", {link = "@function.method"})
     set(0, "@constructor", {link = "Function"})
-    set(0, "@constructor.lua", {fg = pal.fg4})
-    set(0, "@parameter", {link = "Identifier"})
+    -- set(0, "@constructor.lua", {fg = pal.fg4})
+    set(0, "@parameter", {link = "Constant"})
 
     set(0, "@method", {link = "Function"})
-    set(0, "@method.call", {link = "Function"})
+    set(0, "@methodcall", {link = "Function"})
 
     set(0, "@namespace", {link = "Normal"})
     set(0, "@namespace.builtin", {link = "Normal"})
 
     set(0, "@type", {link = "Type"})
-    set(0, "@type.builtin", {fg = pal.brights.cyan})
+    set(0, "@type.builtin", {link = "Type"})
     set(0, "@type.definition", {link = "Typedef"})
     set(0, "@type.qualifier", {link = "Type"})
+    set(0, "@type.macro", {link = "Macro"})
 
     set(0, "@preproc", {link = "PreProc"})
     set(0, "@define", {link = "Define"})
@@ -354,6 +355,12 @@ function M.setup(palette, boldopt, italopt, underopt)
     set(0, "MiniStatuslineModeReplace", {link = "ReplaceMode"})
     set(0, "MiniStatuslineModeCommand", {link = "CommandMode"})
     set(0, "MiniStatuslineModeOther", {link = "IncSearch"})
+
+    --gentoo highlights
+    set(0, "GentooPackageUseUnuse", {fg = pal.normals.red})
+    set(0, "GentooPackageUseUse", {fg = pal.normals.cyan})
+    set(0, "GentooPackageAtom", {fg = pal.brights.blue})
+
 
     --get highlighting on the number lines for diagnostics
     vim.diagnostic.config({

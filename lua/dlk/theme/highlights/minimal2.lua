@@ -100,7 +100,7 @@ function M.setup(palette, boldopt, italopt, underopt)
     -- set(0, "Identifier", {fg = pal.fg1}) -- any variable name
     set(0, "Function", {fg = pal.brights.cyan, bold = config.bold}) -- function name (also: methods for classes)
 
-    set(0, "Statement", {fg = pal.brights.red, bold = config.bold}) -- any statement
+    set(0, "Statement", {fg = pal.normals.red, bold = config.bold}) -- any statement
     set(0, "Conditional", {link = "Statement"}) -- if, then, else, endif, switch, etc.
     set(0, "Repeat", {link = "Statement"}) -- for, do, while, etc.
     set(0, "Label", {link = "Statement"}) -- case, default, etc.
@@ -112,7 +112,7 @@ function M.setup(palette, boldopt, italopt, underopt)
     set(0, "PreProc", {fg = pal.fg1, bold = config.bold}) -- generic preprocessor statement
     set(0, "Include", {link = "PreProc"}) -- preprocessor #include 
     set(0, "Define", {link = "PreProc"}) -- preprocessor #define
-    set(0, "Macro", {link = "Define"}) -- same as Define
+    set(0, "Macro", {link = "Constant"}) -- similar to define
     set(0, "PreCondit", {link = "Define"}) -- preprocessor #if, #else, #endif etc.
     set(0, "Structure", {fg = pal.fg1}) -- struct, union, enum, etc.
 
@@ -135,7 +135,7 @@ function M.setup(palette, boldopt, italopt, underopt)
     set(0, "Debug", {fg = pal.brights.yellow}) -- debugging statements
     set(0, "debugPC", {fg = pal.normals.green}) -- used for highlighting the current line in terminal-debug
     set(0, "debugBreakpoint", {fg = pal.normals.red}) -- used for breakpoint colors in terminal-debug
-    set(0, "Comment", {fg = pal.normals.gray, bg = none,}) -- any comment
+    set(0, "Comment", {fg = pal.brights.gray, bg = none,}) -- any comment
     set(0, "Done", {fg = pal.brights.yellow}) -- 
 
     set(0, "diffAdded", {link = "DiffAdd"}) -- Added lines ("^+.*" | "^>.*")
@@ -232,6 +232,7 @@ function M.setup(palette, boldopt, italopt, underopt)
     set(0, "@type.builtin", {fg = pal.brights.cyan})
     set(0, "@type.definition", {link = "Typedef"})
     set(0, "@type.qualifier", {link = "Type"})
+    set(0, "@type.macro", {link = "Macro"})
 
     set(0, "@preproc", {link = "PreProc"})
     set(0, "@define", {link = "Define"})
@@ -354,6 +355,11 @@ function M.setup(palette, boldopt, italopt, underopt)
     set(0, "MiniStatuslineModeReplace", {link = "ReplaceMode"})
     set(0, "MiniStatuslineModeCommand", {link = "CommandMode"})
     set(0, "MiniStatuslineModeOther", {link = "IncSearch"})
+
+    --gentoo highlights
+    set(0, "GentooPackageUseUnuse", {fg = pal.normals.red})
+    set(0, "GentooPackageUseUse", {fg = pal.normals.cyan})
+    set(0, "GentooPackageAtom", {fg = pal.brights.blue})
 
     --get highlighting on the number lines for diagnostics
     vim.diagnostic.config({
